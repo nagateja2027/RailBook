@@ -178,6 +178,22 @@
         </div>
 
         <button onclick="window.print()">Print Ticket</button>
+        <form th:if="${booking.bookingStatus == 'CONFIRMED'}"
+      action="/booking/cancel"
+      method="post"
+      style="display:inline;">
+
+    <input type="hidden"
+           name="pnr"
+           th:value="${booking.pnr}">
+
+    <button type="submit"
+            style="background:#dc2626;"
+            onclick="return confirm('Are you sure you want to cancel this ticket?');">
+        Cancel Ticket
+    </button>
+
+</form>
 
     </div>
 

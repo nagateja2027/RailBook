@@ -120,4 +120,30 @@ public class BookingController {
 
         return "pnr-status";
     }
+
+    // CANCEL TICKET USING PNR
+    @PostMapping("/booking/cancel")
+    public String cancelTicket(
+            @RequestParam String pnr,
+            Model model) {
+
+        try {
+            Booking booking = bookingService.cancelBooking(
+                    pnr.trim().toUpperCase()
+            );
+
+            model.addAttribute("booking", booking);
+            model.addAttribute(
+                    "success",
+                    "Your ticket has been cancelled successfully."
+            );
+
+        } catch (IllegalArgumentException e) {
+            model.addAttribute("error", e.getMessage());
+        }
+
+        model.addAttribute("pnr", pnr);
+
+        return "pnr-status";
+    }
 }

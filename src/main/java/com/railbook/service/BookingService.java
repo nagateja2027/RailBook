@@ -96,8 +96,11 @@ public class BookingService {
         inventory.setAvailableSeats(
                 inventory.getAvailableSeats() - 1
         );
-
+booking.setInventoryId(inventory.getInventoryId());
         inventoryRepository.save(inventory);
+        booking.setTrainNumber(
+        inventory.getSchedule().getTrain().getTrainNumber()
+);
 
         // Save passenger booking.
         return bookingRepository.save(booking);
@@ -107,7 +110,54 @@ public class BookingService {
         return bookingRepository.findByPnr(pnr)
                 .orElseThrow(() ->
                         new IllegalArgumentException("Booking not found."));
+    }@Transactional
+public Booking cancelBooking(String pnr) {
+
+    Booking booking = bookingRepository.findByPnr(pnr)
+            .orElseThrow(() ->
+                    new IllegalArgumentException("Booking not found."));
+
+    if ("CANCELLED".equalsIgnoreCase(booking.getBookingStatus())) {
+        throw new IllegalArgumentException(
+                "This ticket is already cancelled."
+        );
     }
+
+    if (!"CONFIRMED".equalsIgnoreCase(booking.getBookingStatus())) {
+        throw new IllegalArgumentException(
+                "Only confirmed tickets can be cancelled."
+        );
+    }
+
+    if (booking.getInventoryId() == null) {
+        throw new IllegalArgumentException(
+                "Inventory details are missing. This older booking cannot be cancelled automatically."
+        );
+    }
+
+    ScheduleClassInventory inventory =
+            inventoryRepository.findById(booking.getInventoryId())
+                    .orElseThrow(() ->
+                            new IllegalArgumentException(
+                                    "Seat inventory not found."
+                            ));
+
+    if (inventory.getAvailableSeats() >= inventory.getTotalSeats()) {
+        throw new IllegalArgumentException(
+                "Seat inventory is already full."
+        );
+    }
+
+    inventory.setAvailableSeats(
+            inventory.getAvailableSeats() + 1
+    );
+
+    inventoryRepository.save(inventory);
+
+    booking.setBookingStatus("CANCELLED");
+
+    return bookingRepository.save(booking);
+}
 public java.util.List<Booking> getBookingsByPassengerName(
         String passengerName) {
 

@@ -14,6 +14,8 @@ public class Booking {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "booking_id")
     private Long bookingId;
+    @Column(name = "inventory_id")
+private Long inventoryId;
 
     @Column(name = "pnr", unique = true, nullable = false)
     private String pnr;
@@ -54,7 +56,14 @@ public class Booking {
 
     public void setBookingId(Long bookingId) {
         this.bookingId = bookingId;
-    }
+        
+    }public Long getInventoryId() {
+    return inventoryId;
+}
+
+public void setInventoryId(Long inventoryId) {
+    this.inventoryId = inventoryId;
+}
 
     public String getPnr() {
         return pnr;
