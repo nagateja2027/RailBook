@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>RailBook - PNR Status</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #087e8b;
+            text-align: center;
+        }
+
+        .search-form {
+            display: flex;
+            gap: 10px;
+            margin: 25px 0;
+        }
+
+        input {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        button {
+            background: #087e8b;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .ticket {
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            background: #fafafa;
+        }
+
+        .ticket h2 {
+            color: #087e8b;
+        }
+
+        .detail {
+            padding: 9px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .error {
+            color: red;
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .status {
+            color: green;
+            font-weight: bold;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 20px;
+            color: #087e8b;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>RailBook PNR Status</h1>
+
+    <p style="text-align:center;">
+        Enter your 10-character PNR number to view your ticket.
+    </p>
+
+    <form class="search-form"
+          action="/pnr-status/search"
+          method="get">
+
+        <input type="text"
+               name="pnr"
+               placeholder="Enter PNR Number"
+               maxlength="20"
+               required
+               th:value="${pnr}">
+
+        <button type="submit">Check Status</button>
+
+    </form>
+
+    <div class="error" th:if="${error != null}"
+         th:text="${error}">
+    </div>
+
+    <div class="ticket" th:if="${booking != null}">
+
+        <h2>Ticket Details</h2>
+
+        <div class="detail">
+            <strong>PNR:</strong>
+            <span th:text="${booking.pnr}"></span>
+        </div>
+
+        <div class="detail">
+            <strong>Passenger Name:</strong>
+            <span th:text="${booking.passengerName}"></span>
+        </div>
+
+        <div class="detail">
+            <strong>Age:</strong>
+            <span th:text="${booking.passengerAge}"></span>
+        </div>
+
+        <div class="detail">
+            <strong>Gender:</strong>
+            <span th:text="${booking.gender}"></span>
+        </div>
+
+        <div class="detail">
+            <strong>Train Number:</strong>
+            <span th:text="${booking.trainNumber}"></span>
+        </div>
+
+        <div class="detail">
+            <strong>Train Name:</strong>
+            <span th:text="${booking.trainName}"></span>
+        </div>
+
+        <div class="detail">
+            <strong>Journey Date:</strong>
+            <span th:text="${booking.journeyDate}"></span>
+        </div>
+
+        <div class="detail">
+            <strong>Travel Class:</strong>
+            <span th:text="${booking.travelClass}"></span>
+        </div>
+
+        <div class="detail">
+            <strong>Fare:</strong>
+            ₹<span th:text="${booking.fare}"></span>
+        </div>
+
+        <div class="detail">
+            <strong>Booking Status:</strong>
+            <span class="status"
+                  th:text="${booking.bookingStatus}">
+            </span>
+        </div>
+
+        <div class="detail">
+            <strong>Booking Time:</strong>
+            <span th:text="${booking.bookingTime}"></span>
+        </div>
+
+        <button onclick="window.print()">Print Ticket</button>
+
+    </div>
+
+    <a class="back" href="/">← Back to Home</a>
+
+    <p style="font-size:12px;color:gray;text-align:center;">
+        RailBook is a demonstration project. This is not a valid railway ticket
+        or live IRCTC PNR status.
+    </p>
+
+</div>
+
+</body>
+</html>

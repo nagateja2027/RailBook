@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>RailBook - Passenger Details</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f6fa;
+            margin: 0;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 30px auto;
+            background: white;
+            padding: 28px;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px #00000012;
+        }
+
+        h1 {
+            color: #12345a;
+        }
+
+        .details {
+            background: #f3f6fa;
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            margin-top: 16px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 7px;
+            border: 1px solid #ccd5df;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            background: #087e8b;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #06636d;
+        }
+
+        .fare {
+            color: #087e8b;
+            font-size: 21px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Passenger Details</h1>
+
+    <div class="details">
+
+        <h3 th:text="${inventory.schedule.train.trainName}">
+            Train Name
+        </h3>
+
+        <p>
+            Train Number:
+            <strong th:text="${inventory.schedule.train.trainNumber}"></strong>
+        </p>
+
+        <p>
+            Journey Date:
+            <strong th:text="${inventory.schedule.journeyDate}"></strong>
+        </p>
+
+        <p>
+            Class:
+            <strong th:text="${inventory.trainClass.classCode}"></strong>
+        </p>
+
+        <p class="fare">
+            Fare: ₹<span th:text="${inventory.fare}"></span>
+        </p>
+
+        <p>
+            Available Seats:
+            <strong th:text="${inventory.availableSeats}"></strong>
+        </p>
+
+    </div>
+
+    <form action="/booking/confirm" method="post">
+
+        <input type="hidden"
+               name="inventoryId"
+               th:value="${inventory.inventoryId}">
+
+        <label>Passenger Name</label>
+        <input type="text"
+               name="passengerName"
+               placeholder="Enter full name"
+               maxlength="100"
+               required>
+
+        <label>Passenger Age</label>
+        <input type="number"
+               name="passengerAge"
+               min="1"
+               max="120"
+               placeholder="Enter age"
+               required>
+
+        <label>Gender</label>
+        <select name="gender" required>
+            <option value="">Select Gender</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <button type="submit">Confirm Booking</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

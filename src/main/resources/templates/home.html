@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RailBook - Smart Train Booking</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+    <header class="navbar">
+
+        <a href="/" class="brand">
+            <span class="brand-icon">R</span>
+            <span>RailBook</span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="/">Home</a>
+            <a href="#routes">Popular Routes</a>
+            <a href="#features">Features</a>
+            <a href="/bookings"
+   style="display:inline-block;
+          padding:12px 20px;
+          background:#087e8b;
+          color:white;
+          text-decoration:none;
+          border-radius:6px;
+          margin:10px;">
+    My Bookings
+    <a href="/pnr-status"
+   style="display:inline-block;padding:12px 20px;background:#087e8b;color:white;text-decoration:none;border-radius:6px;margin:10px;">
+    PNR Status
+</a>
+</a>
+        </nav>
+
+    </header>
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <span class="eyebrow">SMARTER TRAVEL STARTS HERE</span>
+
+            <h1>
+                Every Journey.<br>
+                <span>Better Planned.</span>
+            </h1>
+
+            <p>
+                Discover trains, compare travel options
+                and find the right journey with RailBook.
+            </p>
+
+        </div>
+
+    </section>
+
+    <section class="search-section">
+
+        <div class="search-heading">
+            <div>
+                <span class="section-label">PLAN YOUR TRIP</span>
+                <h2>Find Your Train</h2>
+                <p>Enter your journey details below.</p>
+            </div>
+        </div>
+
+         
+<form action="/search" method="get">
+
+    <label>From Station</label>
+    <input
+        type="text"
+        name="source"
+        placeholder="Enter source station"
+        value="Hyderabad"
+        required>
+
+    <label>To Station</label>
+    <input
+        type="text"
+        name="destination"
+        placeholder="Enter destination station"
+        value="Visakhapatnam"
+        required>
+
+    <label>Journey Date</label>
+    <input
+        type="date"
+        name="journeyDate"
+        value="2026-12-01"
+        required>
+
+    <button type="submit">Search Trains</button>
+
+</form>
+
+        
+
+    </section>
+
+    <section class="features-section" id="features">
+
+        <div class="section-heading">
+            <span class="section-label">WHY RAILBOOK</span>
+            <h2>Smarter Travel Choices</h2>
+        </div>
+
+        <div class="feature-grid">
+
+            <article class="feature-card">
+                <div class="feature-icon">✦</div>
+                <h3>Smart Recommendations</h3>
+                <p>Find suitable train options with intelligent ranking.</p>
+            </article>
+
+            <article class="feature-card">
+                <div class="feature-icon">↗</div>
+                <h3>Quick Comparisons</h3>
+                <p>Compare available trains in one place.</p>
+            </article>
+
+            <article class="feature-card">
+                <div class="feature-icon">◷</div>
+                <h3>Simple Booking</h3>
+                <p>Enjoy a straightforward booking experience.</p>
+            </article>
+
+        </div>
+
+    </section>
+
+    <footer class="footer">
+        <p>© 2026 RailBook | Smart Train Booking Platform</p>
+    </footer>
+
+</body>
+</html>

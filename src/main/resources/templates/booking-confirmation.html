@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>RailBook - Booking Confirmation</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f6fa;
+            margin: 0;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px #00000012;
+        }
+
+        .success {
+            text-align: center;
+            color: #16834a;
+        }
+
+        .pnr {
+            background: #eaf7ef;
+            padding: 18px;
+            border-radius: 8px;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .pnr h2 {
+            color: #087e8b;
+            letter-spacing: 2px;
+        }
+
+        .details {
+            border-top: 1px solid #ddd;
+            margin-top: 20px;
+            padding-top: 15px;
+        }
+
+        .details p {
+            padding: 5px 0;
+        }
+
+        .status {
+            color: #16834a;
+            font-weight: bold;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 20px;
+            background: #087e8b;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .container {
+                box-shadow: none;
+            }
+
+            .back, .print-button {
+                display: none;
+            }
+        }
+
+        .print-button {
+            padding: 12px 20px;
+            margin-top: 15px;
+            border: none;
+            border-radius: 6px;
+            background: #12345a;
+            color: white;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="success">
+        <h1>✓ Booking Confirmed!</h1>
+        <p>Your RailBook demo booking was successful.</p>
+    </div>
+
+    <div class="pnr">
+        <p>Your Demo PNR Number</p>
+        <h2 th:text="${booking.pnr}">PNR</h2>
+    </div>
+
+    <div class="details">
+
+        <h3>Passenger Details</h3>
+
+        <p>
+            Name:
+            <strong th:text="${booking.passengerName}"></strong>
+        </p>
+
+        <p>
+            Age:
+            <strong th:text="${booking.passengerAge}"></strong>
+        </p>
+
+        <p>
+            Gender:
+            <strong th:text="${booking.gender}"></strong>
+        </p>
+
+        <h3>Train Details</h3>
+
+        <p>
+            Train:
+            <strong th:text="${booking.trainName}"></strong>
+        </p>
+
+        <p>
+            Train Number:
+            <strong th:text="${booking.trainNumber}"></strong>
+        </p>
+
+        <p>
+            Journey Date:
+            <strong th:text="${booking.journeyDate}"></strong>
+        </p>
+
+        <p>
+            Travel Class:
+            <strong th:text="${booking.travelClass}"></strong>
+        </p>
+
+        <p>
+            Fare:
+            ₹<strong th:text="${booking.fare}"></strong>
+        </p>
+
+        <p>
+            Booking Status:
+            <span class="status" th:text="${booking.bookingStatus}"></span>
+        </p>
+
+        <p>
+            Booking Time:
+            <strong th:text="${booking.bookingTime}"></strong>
+        </p>
+
+    </div>
+
+    <button class="print-button" onclick="window.print()">
+        Print Ticket
+    </button>
+
+    <br>
+
+    <a class="back" href="/">
+        Back to Home
+    </a>
+
+    <p style="font-size: 12px; color: #777; margin-top: 20px;">
+        This is a simulated RailBook demo ticket. It is not a valid railway ticket.
+    </p>
+
+</div>
+
+</body>
+</html>
